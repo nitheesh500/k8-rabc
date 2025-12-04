@@ -1,0 +1,29 @@
+# 1️⃣ Create an AWS IAM User
+# 2️⃣ Map it to Kubernetes using aws-auth
+  # kubectl edit configmap aws-auth -n kube-system
+  # Add the following under mapUsers:
+  # mapUsers:
+  # - userarn: arn:aws:iam::<account-id>:user/test-user
+  #   username: test-user
+  #   groups:
+  #     - developers
+
+# 3️⃣ Create Role → RoleBinding
+# 4️⃣ Create ClusterRole → ClusterRoleBinding
+# 5️⃣ Show the output of what the user can and cannot do
+
+
+
+# ex:
+# To give access in ONE namespace
+# Role + RoleBinding
+# role-dev-podreader.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pod-reader
+  namespace: dev
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "list", "watch"]

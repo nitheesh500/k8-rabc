@@ -1,0 +1,12 @@
+# To give access in ALL namespaces
+# ClusterRole + ClusterRoleBinding
+
+# clusterrole-podreader.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cluster-pod-reader
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "list", "watch"]
